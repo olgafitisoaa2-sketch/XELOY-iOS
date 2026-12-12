@@ -1,0 +1,21 @@
+name: XEL0Y
+
+options:
+  bundleIdPrefix: com.xeloy
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  XEL0Y:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/XEL0Y
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xeloy.injector
+        PRODUCT_NAME: XEL0Y
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: 1
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: XEL0Y
