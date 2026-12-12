@@ -1,10 +1,15 @@
 name: XELOY IPA Builder
+
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: macos-14
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,3 +31,29 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
+
+      - name: Package TIPA
+        run: |
+          set -e
+
+          APP_PATH="build/Build/Products/Release-iphoneos/XELOY.app"
+
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: XELOY.app not found!"
+            exit 1
+          fi
+
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/XELOY.app
+
+          zip -qry XELOY.tipa Payload
+
+          echo "TIPA successfully created!"
+
+      - name: Upload TIPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: XELOY-TrollStore
+          path: XELOY.tipa
+          if-no-files-found: error
+          retention-days: 7
