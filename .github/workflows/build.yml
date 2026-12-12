@@ -15,15 +15,14 @@ jobs:
       - name: Generate project
         run: xcodegen generate
 
-      - name: Build for Simulator
+      - name: Build for iPhone
         run: |
           xcodebuild \
             -project XELOY.xcodeproj \
             -scheme XELOY \
             -configuration Release \
-            -sdk iphonesimulator \
+            -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
             build
