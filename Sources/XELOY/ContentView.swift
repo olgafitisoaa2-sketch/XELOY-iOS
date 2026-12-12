@@ -1,4 +1,3 @@
-Алексей Фитисов, сегодня в 5:49
 import SwiftUI
 
 struct ESPConfig {
@@ -140,8 +139,6 @@ struct ContentView: View {
 
     func toggleRow(
         _ title
-
-Алексей Фитисов, сегодня в 5:49
 String,
         value: Binding<Bool>
     ) -> some View {
